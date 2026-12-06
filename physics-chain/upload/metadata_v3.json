@@ -1,0 +1,78 @@
+{
+ "channel_id": "UCuDS_QZKavH3OcMUTklEQ3A",
+ "note": "Master-prompt v3 Shorts (1080x1920, 60 fps, VO, subscribe card built in). Proposed slots avoid the 5 already scheduled through 8 Dec 06:30 IST. Pinned comment after each is public.",
+ "videos": [
+  {
+   "id": "pc_v3_boarding",
+   "file": "/mnt/project-files/satisfying/pc_v3/boarding.mp4",
+   "type": "short",
+   "duration_s": 51.4,
+   "pillar": "1 Everyday annoyances",
+   "title": "Why airlines board you in the slowest order ✈️ #shorts",
+   "description": "Back-to-front boarding is a traffic jam made of people who paid for priority. We simulated 144 passengers with real bag-stowing and seat-shuffle delays: window-first boarding finishes about a third faster. Simulated in Python for @physics_chain. #physics #airplane #boarding #simulation #shorts",
+   "first_comment": "Which group are you: gate-lice who board first, or last-minute sprinter? 😅",
+   "schedule_ist_proposed": "2026-12-06 23:30",
+   "status": "rendered, frames inspected, not uploaded"
+  },
+  {
+   "id": "pc_v3_bus",
+   "file": "/mnt/project-files/satisfying/pc_v3/bus.mp4",
+   "type": "short",
+   "duration_s": 51.9,
+   "pillar": "1 Everyday annoyances",
+   "title": "Why buses arrive in a pack of three 🚌 #shorts",
+   "description": "Nobody is driving badly. A bus that is slightly late picks up more passengers, gets slower, and the bus behind catches up. We simulated six buses on a loop: they glue into one pack. One simple holding rule cuts the average wait by more than half. Simulated in Python for @physics_chain. #physics #buses #math #simulation #shorts",
+   "first_comment": "Honest question: do you walk to the next stop when two buses show up together, or wait for the empty one?",
+   "schedule_ist_proposed": "2026-12-07 23:30",
+   "status": "rendered, frames inspected, not uploaded"
+  },
+  {
+   "id": "pc_v3_lake",
+   "file": "/mnt/project-files/satisfying/pc_v3/lake.mp4",
+   "type": "short",
+   "duration_s": 50.0,
+   "pillar": "2 Social traps",
+   "title": "100 fishermen, one lake: it was empty in 9 years 🎣 #shorts",
+   "description": "Sixty are nice, fifteen are greedy, twenty five are petty and copy whoever cheats. In our simulation the lake is empty in nine years. One boring quota and it lasts forever. The tragedy of the commons, simulated in Python for @physics_chain. #gametheory #math #simulation #psychology #shorts",
+   "first_comment": "Team Nice or Team Petty? Be honest, which one are you in a group chat? 👇",
+   "schedule_ist_proposed": "2026-12-08 23:30",
+   "status": "rendered, frames inspected, not uploaded"
+  },
+  {
+   "id": "pc_v3_auction",
+   "file": "/mnt/project-files/satisfying/pc_v3/auction.mp4",
+   "type": "short",
+   "duration_s": 49.8,
+   "pillar": "2 Social traps",
+   "title": "I auctioned $1. It sold for $22 💸 #shorts",
+   "description": "Highest bidder wins one dollar, but the runner-up still pays their bid. Twelve rational bidders in a simulation drive the price of a one dollar bill past twenty two dollars. The dollar auction trap, simulated in Python for @physics_chain. #gametheory #math #money #simulation #shorts",
+   "first_comment": "Would you have stopped at ninety five cents? Be honest 😅",
+   "schedule_ist_proposed": "2026-12-09 06:30",
+   "status": "rendered, frames inspected, not uploaded"
+  },
+  {
+   "id": "pc_v3_chaos",
+   "file": "/mnt/project-files/satisfying/pc_v3/chaos.mp4",
+   "type": "short",
+   "duration_s": 45.2,
+   "pillar": "3 Sabotaged physics",
+   "title": "Same universe. One star nudged by 0.000001. Watch ☄️ #shorts",
+   "description": "Two identical three-star systems. One star in the bottom system starts one millionth of a unit away. For a while they match perfectly, then the gap explodes. This is why weather forecasts fail after a week. Simulated in Python for @physics_chain. #physics #chaos #threebodyproblem #simulation #shorts",
+   "first_comment": "Would you rather know the exact weather 30 days out, or the exact lottery numbers? Pick one 👇",
+   "schedule_ist_proposed": "2026-12-09 19:30",
+   "status": "rendered, frames inspected, not uploaded"
+  },
+  {
+   "id": "pc_v3_stack",
+   "file": "/mnt/project-files/satisfying/pc_v3/stack.mp4",
+   "type": "short",
+   "duration_s": 45.7,
+   "pillar": "3 Sabotaged physics",
+   "title": "Drop 4 balls from waist height. The top one hit 116 metres 🏀 #shorts",
+   "description": "One ball bounces back to where it started. Stack a small ball on a big one and it goes six times higher. Stack four, each lighter than the last, and the top ball is launched to about 116 metres, higher than the Statue of Liberty. Perfectly elastic collisions, simulated in Python for @physics_chain. #physics #momentum #simulation #science #shorts",
+   "first_comment": "What should I stack next: 6 balls, or a stack on a trampoline? 👇",
+   "schedule_ist_proposed": "2026-12-09 23:30",
+   "status": "rendered, frames inspected, not uploaded"
+  }
+ ]
+}

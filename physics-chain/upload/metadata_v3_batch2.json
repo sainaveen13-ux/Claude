@@ -1,0 +1,114 @@
+{
+ "channel_id": "UCuDS_QZKavH3OcMUTklEQ3A",
+ "note": "Batch 2. Hold until Physics Chain's own Google Cloud/API is ready, then upload with the native API (Naveen 6 Dec). Slots continue after batch 1 (ends 9 Dec 23:30 IST).",
+ "videos": [
+  {
+   "id": "pc_v3_wifi",
+   "file": "/mnt/project-files/satisfying/pc_v3/wifi.mp4",
+   "type": "short",
+   "duration_s": 50.2,
+   "pillar": "1 Everyday annoyances",
+   "title": "Why conference Wi-Fi is always unusable 📶 #shorts",
+   "description": "Forty eight devices share one radio channel. If two talk at once, both messages are lost. We simulated it: when everyone tries to send immediately, almost nothing gets through. With one coin flip each, the best you can ever do without coordination is 37 percent. Slotted ALOHA, simulated in Python for @physics_chain. #wifi #physics #math #networking #simulation #shorts",
+   "first_comment": "Where is the worst Wi-Fi you have ever suffered through? Airport, hotel or conference?",
+   "schedule_ist_proposed": "2026-12-10 06:30",
+   "status": "rendered, frames inspected, on hold for native API upload"
+  },
+  {
+   "id": "pc_v3_bank",
+   "file": "/mnt/project-files/satisfying/pc_v3/bank.mp4",
+   "type": "short",
+   "duration_s": 50.8,
+   "pillar": "2 Social traps",
+   "title": "100 people. 4 panic. The bank was empty in 4 rounds 🏦 #shorts",
+   "description": "Every depositor only leaves when enough other people have left. Start with just four nervous customers and a bank that keeps only ten percent in the vault: the cascade empties the whole bank in four rounds. Add deposit insurance and the same four people change nothing. A bank run, simulated in Python for @physics_chain. #economics #math #bankrun #simulation #shorts",
+   "first_comment": "If you saw a line outside your bank tomorrow, would you join it? Honest answer 👇",
+   "schedule_ist_proposed": "2026-12-10 19:30",
+   "status": "rendered, frames inspected, on hold for native API upload"
+  },
+  {
+   "id": "pc_v3_firefly",
+   "file": "/mnt/project-files/satisfying/pc_v3/firefly.mp4",
+   "type": "short",
+   "duration_s": 47.4,
+   "pillar": "3 Sabotaged physics",
+   "title": "200 fireflies, no leader, one rule: they synced anyway ✨ #shorts",
+   "description": "Two hundred oscillators, each with its own natural rhythm. Below a coupling threshold they stay random. Cross it and, without a conductor, they snap into one beat. The Kuramoto model, simulated in Python for @physics_chain. #physics #synchronization #fireflies #math #simulation #shorts",
+   "first_comment": "Have you ever seen fireflies blink in perfect sync? Where? 👇",
+   "schedule_ist_proposed": "2026-12-10 23:30",
+   "status": "rendered, frames inspected, on hold for native API upload"
+  },
+  {
+   "id": "pc_v3_shower",
+   "file": "/mnt/project-files/satisfying/pc_v3/shower.mp4",
+   "type": "short",
+   "duration_s": 45.4,
+   "pillar": "1 Everyday annoyances",
+   "title": "Why every shower swings between freezing and scalding 🚿 #shorts",
+   "description": "You turn the knob, nothing happens, you turn it more, then you are scalded. It is a control loop with a delay, and a delay turns a correction into an oscillation. We simulated a shower with a 3 second pipe delay: panic corrections explode, patient ones settle. Simulated in Python for @physics_chain. #physics #controltheory #everydaylife #simulation #shorts",
+   "first_comment": "Hot-cold-hot-cold: do you chase the temperature, or wait it out?",
+   "schedule_ist_proposed": "2026-12-11 06:30",
+   "status": "rendered, frames inspected, on hold for native API upload"
+  },
+  {
+   "id": "pc_v3_tourn",
+   "file": "/mnt/project-files/satisfying/pc_v3/tourn.mp4",
+   "type": "short",
+   "duration_s": 50.2,
+   "pillar": "2 Social traps",
+   "title": "100 players: Nice vs Greedy vs Petty. Who survives? 🧬 #shorts",
+   "description": "Sixty nice players, fifteen greedy ones, twenty five petty ones who copy whoever cheated them. Every generation, everyone copies their best-scoring neighbor. The nice players are wiped out in three generations, the greedy ones win briefly, then the petty ones take over completely. The prisoner's dilemma, evolved in Python for @physics_chain. #gametheory #math #evolution #simulation #shorts",
+   "first_comment": "Team Nice, Team Greedy or Team Petty? You can only pick one 👇",
+   "schedule_ist_proposed": "2026-12-11 19:30",
+   "status": "rendered, frames inspected, on hold for native API upload"
+  },
+  {
+   "id": "pc_v3_roll",
+   "file": "/mnt/project-files/satisfying/pc_v3/roll.mp4",
+   "type": "short",
+   "duration_s": 49.9,
+   "pillar": "3 Sabotaged physics",
+   "title": "Which rolls down first? Mass does not matter, shape does 🛝 #shorts",
+   "description": "A solid ball, a disk, a hollow ball and a ring roll down the same ramp. The order is always the same, whatever their size or weight. Make the ring ten times heavier and the ball tiny: nothing changes. It is all about how the mass is spread. Rolling race, simulated in Python for @physics_chain. #physics #rotation #inertia #simulation #shorts",
+   "first_comment": "Bet time: which one wins, a full soup can or an empty one? 👇",
+   "schedule_ist_proposed": "2026-12-11 23:30",
+   "status": "rendered, frames inspected, on hold for native API upload"
+  },
+  {
+   "id": "pc_v3_lights",
+   "file": "/mnt/project-files/satisfying/pc_v3/lights.mp4",
+   "type": "short",
+   "duration_s": 45.7,
+   "pillar": "1 Everyday annoyances",
+   "title": "Why you hit every red light 🚦 #shorts",
+   "description": "Traffic lights are not unlucky, they are uncoordinated. We simulated thirty cars driving down a street with eight lights. With random timing, the average car stops several times and loses minutes. Offset each light by the exact travel time and the same cars never stop. The green wave, simulated in Python for @physics_chain. #traffic #physics #math #everydaylife #simulation #shorts",
+   "first_comment": "Be honest: do you speed up for a yellow, or brake and wait? 🚦",
+   "schedule_ist_proposed": "2026-12-12 06:30",
+   "status": "rendered, frames inspected, on hold for native API upload"
+  },
+  {
+   "id": "pc_v3_rumor",
+   "file": "/mnt/project-files/satisfying/pc_v3/rumor.mp4",
+   "type": "short",
+   "duration_s": 45.1,
+   "pillar": "2 Social traps",
+   "title": "Why one secret reaches everyone in 13 steps 🤫 #shorts",
+   "description": "A rumor on a ring of 120 friends, where everyone only knows their neighbors, takes 25 rounds to reach everyone. Add just 12 random long-distance friendships and it takes 13. Six degrees of separation, simulated in Python for @physics_chain. #math #networks #sixdegrees #simulation #shorts",
+   "first_comment": "Who is the one friend in your life who knows everyone? 👇",
+   "schedule_ist_proposed": "2026-12-12 19:30",
+   "status": "rendered, frames inspected, on hold for native API upload"
+  },
+  {
+   "id": "pc_v3_sand",
+   "file": "/mnt/project-files/satisfying/pc_v3/sand.mp4",
+   "type": "short",
+   "duration_s": 46.0,
+   "pillar": "3 Sabotaged physics",
+   "title": "One grain of sand triggered 1,063 topplings 🏜️ #shorts",
+   "description": "Drop sand on one spot and a perfect fractal builds itself from a single rule: four grains means topple. Once the pile is critical, one extra grain at a random spot sometimes does nothing and sometimes sets off an avalanche of more than a thousand topplings. Self-organized criticality, simulated in Python for @physics_chain. #physics #chaos #sandpile #fractal #simulation #shorts",
+   "first_comment": "Do you think it is possible to predict which grain causes the big one? 👇",
+   "schedule_ist_proposed": "2026-12-12 23:30",
+   "status": "rendered, frames inspected, on hold for native API upload"
+  }
+ ]
+}

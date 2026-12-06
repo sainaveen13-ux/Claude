@@ -1,0 +1,44 @@
+[
+ {
+  "file": "queue.mp4",
+  "slot_ist": "2026-12-13 06:30",
+  "title": "Why the other line is always faster 🛒 #shorts",
+  "desc": "Four cashiers, the same customers, the same service times. The only change: four separate lines versus one shared line. The longest wait drops by about two thirds. Your line is not cursed, it is statistics: one slow customer blocks everyone behind them. Queue simulation in Python for @physics_chain. #queue #math #physics #everydaylife #simulation #shorts",
+  "comment": "Be honest: do you switch lines the moment you spot a faster one? 🛒"
+ },
+ {
+  "file": "braess.mp4",
+  "slot_ist": "2026-12-13 19:30",
+  "title": "The road that made everyone slower 🛣️ #shorts",
+  "desc": "Four thousand drivers, two routes, each trip takes 65 minutes. The city builds a free shortcut and every driver rationally takes it. Now everyone's trip takes 80 minutes. No one can do better by switching alone. This is Braess's paradox, a real traffic result, simulated in Python for @physics_chain. #braess #gametheory #traffic #physics #simulation #shorts",
+  "comment": "Would you take the shortcut if you knew it makes everyone slower? 👇"
+ },
+ {
+  "file": "toast.mp4",
+  "slot_ist": "2026-12-13 23:30",
+  "title": "Why toast always lands butter side down 🍞 #shorts",
+  "desc": "Toast tipping off a table edge picks up just enough spin to flip about half a turn before it hits a 75 centimeter floor, so the butter lands face down. This is not Murphy's law, it is table height. On a table three times taller it has time to flip a full turn and the butter lands up. Rigid body simulation in Python for @physics_chain. #physics #toast #rotation #murphyslaw #simulation #shorts",
+  "comment": "Which side did your last slice land on? Be honest. 🍞"
+ },
+ {
+  "file": "phantom.mp4",
+  "slot_ist": "2026-12-14 06:30",
+  "title": "The traffic jam with no cause 🚗 #shorts",
+  "desc": "No accident, no roadwork, nothing blocking the road. Thirty cars on a ring, and drivers who sometimes touch the brake for no reason. A phantom jam appears and drifts backwards through the traffic. Same cars on the same road with smooth driving: no jam and a much higher average speed. Nagel-Schreckenberg traffic model in Python for @physics_chain. #traffic #physics #phantomjam #simulation #shorts",
+  "comment": "What is the longest jam you ever sat in that had no reason at all? 🚗"
+ },
+ {
+  "file": "hotel.mp4",
+  "slot_ist": "2026-12-14 19:30",
+  "title": "Why every beach vendor sets up in the middle 🍦 #shorts",
+  "desc": "Two ice cream carts on a 400 meter beach. The best layout puts them at one quarter and three quarters, so everyone walks 50 meters on average. But each vendor can steal customers by creeping toward the middle, so both do, and the walk doubles with no extra sales for anyone. Hotelling's law, simulated in Python for @physics_chain. #gametheory #economics #physics #simulation #shorts",
+  "comment": "Which stores near you are suspiciously right next to each other? 👇"
+ },
+ {
+  "file": "orbit.mp4",
+  "slot_ist": "2026-12-14 23:30",
+  "title": "What if Earth slowed down by 30%? 🌍 #shorts",
+  "desc": "Earth moves at 30 kilometers a second around the Sun. We take away 30 percent of that speed and let gravity do the rest. Instead of a circle, Earth falls into a long ellipse that swings it to a third of its distance from the Sun. Estimated blackbody temperature at closest approach: over 200 degrees Celsius. Orbit simulated in Python for @physics_chain. #space #physics #orbit #whatif #simulation #shorts",
+  "comment": "What would you do if the year suddenly lasted six months? 🌍"
+ }
+]
