@@ -40,7 +40,7 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     state = dict(channel=dict(subscribers=int(st.get("subscriberCount", 0)), watch_hours_365d=None, views_total=int(st.get("viewCount", 0)),
                               avatar=ch["snippet"]["thumbnails"].get("default", {}).get("url"), targets=dict(subscribers=1000, watch_hours=4000)),
-                 up=up, done=done, queued=0, shorts_days=None, last=dict(at=now.isoformat(timespec="seconds")))
+                 up=up, done=done, queued=0, last=dict(at=now.isoformat(timespec="seconds")))
     os.makedirs(HOME, exist_ok=True)
     tmp = os.path.join(HOME, "state.json.tmp"); open(tmp, "w", encoding="utf-8").write(json.dumps(state, indent=1))
     os.replace(tmp, os.path.join(HOME, "state.json"))
