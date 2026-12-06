@@ -1,0 +1,75 @@
+{
+ "channel_id": "UCuDS_QZKavH3OcMUTklEQ3A",
+ "videos": [
+  {
+   "file": "ep09_braess_paradox.mp4",
+   "title": "A new shortcut made every trip 20 minutes slower 🛣️ #shorts",
+   "description": "Two balanced roads, 45 minutes each. Add a free bridge and every driver rationally takes it, and everyone's trip jumps to 65 minutes. Remove the bridge and the trip drops back to 45. Braess's paradox, simulated for @physics_chain. #braess #gametheory #traffic #physics #simulation #shorts",
+   "first_comment": "Would you take the shortcut if you knew it makes everyone slower? 👇",
+   "schedule_ist": "2026-12-09 06:30"
+  },
+  {
+   "file": "ep10_monty_hall_100k.mp4",
+   "title": "1,000 players, 3 doors, $100,000: switching wins 67% 🚪 #shorts",
+   "description": "$100,000 behind one of three doors. We simulated 1,000 players: sticking with the first pick wins about a third of the time, switching wins about two thirds. The Monty Hall problem, simulated for @physics_chain. #montyhall #probability #math #simulation #shorts",
+   "first_comment": "Be honest: would you have switched? 👇",
+   "schedule_ist": "2026-12-09 19:30"
+  },
+  {
+   "file": "ep11_double_pendulum_chaos.mp4",
+   "title": "600 pendulums, 0.001° apart. 10 seconds later: chaos 🎯 #shorts",
+   "description": "600 double pendulums start with a difference of one thousandth of a degree. At first they move as one. Within seconds the spread grows to 180 degrees and they scatter into completely different futures. Chaos theory, simulated for @physics_chain. #chaos #doublependulum #physics #simulation #shorts",
+   "first_comment": "How long do you think it takes before they stop looking alike? 👇",
+   "schedule_ist": "2026-12-09 23:30"
+  },
+  {
+   "file": "ep12_elevator_paradox.mp4",
+   "title": "Why the elevator always seems to go the wrong way 🛗 #shorts",
+   "description": "You wait on floor 2 of a 20-story building and the elevator keeps arriving going the wrong way. In this simulation about 89% of the time it does. The elevator paradox, simulated for @physics_chain. #elevator #probability #physics #everydaylife #simulation #shorts",
+   "first_comment": "Which floor do you always get the wrong-way elevator on? 👇",
+   "schedule_ist": "2026-12-10 06:30"
+  },
+  {
+   "file": "ep13_rock_paper_scissors.mp4",
+   "title": "Rock, paper, scissors battle royale: one takes over ✊ #shorts",
+   "description": "Rock, paper and scissors particles chase and convert each other in a closed arena. Watch the balance collapse until a single type is left. Predator and prey dynamics, simulated for @physics_chain. #rockpaperscissors #simulation #physics #math #shorts",
+   "first_comment": "Which one did you bet on? 👇",
+   "schedule_ist": "2026-12-10 19:30"
+  },
+  {
+   "file": "ep14_ball_escape.mp4",
+   "title": "Can a ball escape 6 spinning rings? 🔴 #shorts",
+   "description": "A ball bounces inside six spinning rings. Each bounce adds energy until the rings break one by one and the ball finally escapes. Physics simulation for @physics_chain. #physics #simulation #satisfying #bounce #shorts",
+   "first_comment": "How many rings did you think it would take? 👇",
+   "schedule_ist": "2026-12-10 23:30"
+  },
+  {
+   "file": "ep15_bus_bunching.mp4",
+   "title": "4 perfectly spaced buses. One delay ruins everything 🚌 #shorts",
+   "description": "Four buses start perfectly spaced on a loop. One small delay makes the bus behind catch up, and the gaps collapse until the buses travel in a pack and the maximum wait keeps climbing. Bus bunching, simulated for @physics_chain. #busbunching #traffic #physics #simulation #shorts",
+   "first_comment": "Have you ever waited ages and then three came at once? 🚌",
+   "schedule_ist": "2026-12-11 06:30"
+  },
+  {
+   "file": "ep16_kelly_betting.mp4",
+   "title": "Same 60% coin, three bet sizes. Only one survives 🪙 #shorts",
+   "description": "A coin that wins 60% of the time. Bet 50% of your money and you get wiped out, bet 35% and it gets rough, bet the Kelly fraction of 20% and the money compounds. The Kelly criterion, simulated for @physics_chain. #kelly #probability #math #simulation #shorts",
+   "first_comment": "What fraction would you have bet? 👇",
+   "schedule_ist": "2026-12-11 19:30"
+  },
+  {
+   "file": "ep17_nbody_slingshot.mp4",
+   "title": "A 0.1% nudge turns 3 stars into a different universe ☄️ #shorts",
+   "description": "Three bodies in a perfect orbit. Nudge one by 0.1% and the whole system flies apart into violent gravitational chaos. The three-body problem, simulated for @physics_chain. #threebody #gravity #chaos #physics #simulation #shorts",
+   "first_comment": "Could a tiny nudge like that really change everything? 👇",
+   "schedule_ist": "2026-12-11 23:30"
+  },
+  {
+   "file": "ep18_friendship_paradox.mp4",
+   "title": "Why your friends have more friends than you 🤝 #shorts",
+   "description": "In a 36-person network, 78% of people have fewer friends than their friends do, because popular hubs show up in everyone's friend list. The friendship paradox, simulated for @physics_chain. #friendshipparadox #networks #math #simulation #shorts",
+   "first_comment": "Be honest: did that make you feel average? 👇",
+   "schedule_ist": "2026-12-12 06:30"
+  }
+ ]
+}
