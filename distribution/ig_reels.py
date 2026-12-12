@@ -4,7 +4,7 @@ Standard library only. One channel per secrets folder (instagram_token.txt).
 Queue mode: pending/ (waits for approval) -> approved/ (publish) -> done/ or failed/.
 Never prints the token. Dry run creates nothing on Instagram.
 """
-import argparse, json, os, shutil, sys, time
+import argparse, contextlib, json, os, secrets as _random, shutil, subprocess, sys, time
 import urllib.error, urllib.parse, urllib.request
 
 API_VERSION = os.environ.get("IG_API_VERSION", "v27.0")
@@ -17,6 +17,23 @@ REFRESH_AFTER_DAYS = 30
 
 class IGError(RuntimeError):
     pass
+
+
+# A Facebook-login (system user) token talks to graph.facebook.com, has a fixed IG user id and never needs a refresh.
+FB = {}  # filled from distribution/ig_config.json
+
+
+def load_config(home):
+    global GRAPH, API_VERSION
+    p = os.path.join(home, "distribution", "ig_config.json")
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as f:
+        cfg = json.load(f)
+    if cfg.get("ig_user_id"):
+        FB.update(ig_user_id=str(cfg["ig_user_id"]))
+        GRAPH = cfg["graph"]
+        API_VERSION = cfg["api_version"]
 
 
 def _http(method, url, params=None, headers=None, body=None):
@@ -46,6 +63,8 @@ def read_token(secrets_dir):
 
 def refresh_if_needed(secrets_dir, now=None):
     """Refresh the 60-day token once it is 30+ days old. Returns True if refreshed."""
+    if FB:
+        return False  # system-user tokens do not expire
     path = os.path.join(secrets_dir, "instagram_token.txt")
     age = ((now or time.time()) - os.path.getmtime(path)) / 86400
     if age < REFRESH_AFTER_DAYS:
@@ -59,14 +78,19 @@ def refresh_if_needed(secrets_dir, now=None):
 
 
 def whoami(token):
+    if FB:
+        r = _http("GET", f"{GRAPH}/{API_VERSION}/{FB['ig_user_id']}", {"fields": "username", "access_token": token})
+        return FB["ig_user_id"], r.get("username"), "BUSINESS via Facebook login"
     r = _http("GET", f"{GRAPH}/{API_VERSION}/me",
               {"fields": "user_id,username,account_type", "access_token": token})
     return r.get("user_id") or r.get("id"), r.get("username"), r.get("account_type")
 
 
-def create_container(token, ig_id, caption, video_url=None):
+def create_container(token, ig_id, caption, video_url=None, thumb_offset=None):
     p = {"media_type": "REELS", "caption": caption, "share_to_feed": "true",
          "access_token": token}
+    if thumb_offset is not None:
+        p["thumb_offset"] = str(int(thumb_offset))  # cover frame, in milliseconds
     if video_url:
         p["video_url"] = video_url
     else:
@@ -97,8 +121,8 @@ def wait_finished(token, container_id, tries=10, delay=30, sleep=time.sleep):
     raise IGError("container not finished in time")
 
 
-def publish_reel(token, ig_id, video_path, caption, video_url=None, sleep=time.sleep):
-    cid = create_container(token, ig_id, caption, video_url)
+def publish_reel(token, ig_id, video_path, caption, video_url=None, sleep=time.sleep, thumb_offset=None):
+    cid = create_container(token, ig_id, caption, video_url, thumb_offset)
     if not video_url:
         upload_file(token, cid, video_path)
     wait_finished(token, cid, sleep=sleep)
@@ -107,6 +131,49 @@ def publish_reel(token, ig_id, video_path, caption, video_url=None, sleep=time.s
     link = _http("GET", f"{GRAPH}/{API_VERSION}/{media_id}",
                  {"fields": "permalink", "access_token": token}).get("permalink")
     return media_id, link
+
+
+# ---- temporary public link ------------------------------------------------
+# Instagram Login cannot take a file upload: Instagram downloads the video from a public HTTPS address. The one MP4
+# is copied to the channel's own Drive under a random name, shared by link, and deleted again right after.
+
+def _rclone(home, *args):
+    conf = os.path.join(home, "secrets", "rclone.conf")
+    r = subprocess.run(["rclone", "--config", conf, *args], capture_output=True, text=True, timeout=600)
+    if r.returncode:
+        raise IGError(f"rclone {args[0]} failed: {r.stderr.strip()[-200:]}")
+    return r.stdout.strip()
+
+
+def drive_remote(home):
+    """'name:' of the channel's Drive remote, from distribution/ig_config.json; None if not set up."""
+    p = os.path.join(home, "distribution", "ig_config.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f).get("drive_remote")
+
+
+@contextlib.contextmanager
+def temp_public_url(home, path):
+    remote = drive_remote(home)
+    if not remote:
+        raise IGError("no drive_remote in distribution/ig_config.json")
+    dest = f"{remote}_ig_temp/{_random.token_urlsafe(24)}.mp4"
+    _rclone(home, "copyto", path, dest)
+    try:
+        link = _rclone(home, "link", dest)
+        file_id = urllib.parse.parse_qs(urllib.parse.urlparse(link).query).get("id", [None])[0]
+        if not file_id:
+            raise IGError("Drive link has no file id")
+        url = f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"
+        with urllib.request.urlopen(url, timeout=120) as r:  # fail before Instagram does
+            size = int(r.headers.get("Content-Length") or 0)
+        if size != os.path.getsize(path):
+            raise IGError(f"public link serves {size} bytes, file has {os.path.getsize(path)}")
+        yield url
+    finally:  # permanent delete of our own temporary copy: the link dies with it
+        _rclone(home, "deletefile", dest, "--drive-use-trash=false")
 
 
 # ---- queue ---------------------------------------------------------------
@@ -136,6 +203,7 @@ def can_post_now(rows, now):
 
 def run_queue(home, dry_run=False, now=None, sleep=time.sleep):
     """Publish at most one approved job. Returns a short status string."""
+    load_config(home)
     secrets = os.path.join(home, "secrets")
     dist = os.path.join(home, "distribution")
     for d in ("pending", "approved", "done", "failed"):
@@ -159,8 +227,11 @@ def run_queue(home, dry_run=False, now=None, sleep=time.sleep):
     if dry_run:
         return f"dry run ok for @{user}: would post {job['video']}"
     try:
-        media_id, link = publish_reel(token, ig_id, job["video"], job["caption"],
-                                      job.get("video_url"), sleep=sleep)
+        hosted = (temp_public_url(home, job["video"]) if not job.get("video_url") and drive_remote(home)
+                  else contextlib.nullcontext(job.get("video_url")))
+        with hosted as video_url:  # the temporary link lives only until Instagram has the video
+            media_id, link = publish_reel(token, ig_id, job["video"], job["caption"], video_url, sleep=sleep,
+                                          thumb_offset=job.get("thumb_offset"))
     except Exception as e:  # fail closed: park the job, stop this platform
         _log(dist, {"ts": now, "status": "failed", "job": jobs[0], "error": str(e)[:300]})
         shutil.move(jf, os.path.join(dist, "ig", "failed", jobs[0]))
@@ -177,6 +248,7 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="only verify the token, post nothing")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
+    load_config(a.home)
     if a.check:
         ig_id, user, kind = whoami(read_token(os.path.join(a.home, "secrets")))
         print(f"token ok for @{user} ({kind})")
