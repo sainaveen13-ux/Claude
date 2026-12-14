@@ -314,7 +314,7 @@ def post(home, cfg, folder, dry):
         return "skipped: another job is already waiting in approved"
     name = item["video_id"] + ".json"
     write_json(os.path.join(approved, name), job)
-    result = ig.run(home)
+    result = ig.run_queue(home)
     last = next((r for r in reversed(log_rows(home)) if r.get("job") == name), {})
     ok = last.get("status") == "posted"
     if ok:

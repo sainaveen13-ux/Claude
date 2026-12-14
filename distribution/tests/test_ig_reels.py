@@ -71,3 +71,14 @@ def test_refresh_only_when_old(tmp_path, monkeypatch):
     assert ig.refresh_if_needed(str(s)) is False
     assert ig.refresh_if_needed(str(s), now=time.time() + 40 * 86400) is True
     assert (s / "instagram_token.txt").read_text() == "NEW"
+
+
+def test_ig_daily_only_calls_functions_that_exist():
+    """13 Dec 2026: ig_daily called ig.run, which does not exist, and the daily RF Reel stopped."""
+    import re, importlib
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    src = open(os.path.join(here, "ig_daily.py"), encoding="utf-8").read()
+    ig_mod = importlib.import_module("ig_reels")
+    names = set(re.findall(r"\big\.([A-Za-z_]\w*)", src)) - {"json"}
+    missing = [n for n in names if not hasattr(ig_mod, n)]
+    assert not missing, missing
